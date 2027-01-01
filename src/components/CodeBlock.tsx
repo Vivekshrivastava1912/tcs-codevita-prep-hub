@@ -15,24 +15,24 @@ export function CodeBlock({ code, label }: CodeBlockProps) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback
+      // Fallback ignored
     }
   };
 
   return (
-    <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-obsidian-700 bg-slate-950">
-      <div className="flex items-center justify-between px-4 py-2 bg-slate-900/90 border-b border-slate-800">
-        <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+    <div className="rounded-lg overflow-hidden micro-border bg-[#070707]">
+      <div className="flex items-center justify-between px-4 py-2 bg-[#0E0E0E] micro-border-b">
+        <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
           {label ?? 'Code'}
         </span>
         <button
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
+          className="inline-flex items-center gap-1.5 px-2 py-1 rounded text-[11px] font-medium text-zinc-300 hover:text-white transition-colors"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check className="w-3.5 h-3.5 text-[#FF5A1F]" />
+              <span className="text-[#FF5A1F]">Copied</span>
             </>
           ) : (
             <>
@@ -42,7 +42,7 @@ export function CodeBlock({ code, label }: CodeBlockProps) {
           )}
         </button>
       </div>
-      <pre className="p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-slate-200">
+      <pre className="p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-zinc-200">
         <code>{code}</code>
       </pre>
     </div>

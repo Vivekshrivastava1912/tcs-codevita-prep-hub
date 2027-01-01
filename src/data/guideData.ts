@@ -81,9 +81,9 @@ export const SELECTION_PIPELINE: PipelineStage[] = [
     summary: 'Parallel competitive track: Round 2 Qualifier (8 Qs, harder algorithms) leads to the Grand Finale ($20,000 USD prize pool).',
     details: [
       'Round 2 heavily tests advanced Graphs, Combinatorics, DP, and complex Geometry.',
-      'Top global finalists compete for the “World’s Best Coder” title and trophies.',
+      'Top global finalists compete for the global title and trophies.',
     ],
-    accent: 'violet',
+    accent: 'gray',
   },
 ];
 
@@ -97,22 +97,21 @@ export const EXAM_PATTERN_SPECS = [
 ];
 
 export const TOPIC_WEIGHTAGE = [
-  { topic: 'Simulation, State Machines & Parsing', pct: 26, color: 'bg-cyan-400', examples: "Sai's Mini Project, Elections, Constellation" },
-  { topic: 'Arrays, Greedy & Two-Pointers / Intervals', pct: 22, color: 'bg-emerald-400', examples: 'Minimum Gifts, Railway Station, Zero Count' },
-  { topic: 'Number Theory, Math & Combinatorics', pct: 20, color: 'bg-indigo-400', examples: 'Consecutive Prime Sum, Grooving Monkeys, Square Free' },
-  { topic: 'Dynamic Programming & Recursion', pct: 14, color: 'bg-amber-400', examples: 'Petrol Pump, X From Y, Frankenstein' },
-  { topic: 'Graphs, Grids & Shortest Path (BFS/Dijkstra)', pct: 12, color: 'bg-rose-400', examples: 'Desert Queen, Critical Planets, Forest Fire' },
-  { topic: 'Computational Geometry & Coordinates', pct: 6, color: 'bg-violet-400', examples: 'Aarav & Arjun, Distance Traveled by Beetle' },
+  { topic: 'Arrays, Two-Pointers & Prefix Sum', pct: 34, color: 'bg-[#FF5A1F]', examples: 'Chocolate Factory, Equilibrium, Subarray Sum K, Product Except Self' },
+  { topic: 'Strings, Frequency Maps & Sliding Window', pct: 24, color: 'bg-[#FF5A1F]', examples: 'First Unique Char, Longest Unique Substring, Oddly Even, Sweet Seventeen' },
+  { topic: 'Math, Number Theory & Bit Manipulation', pct: 18, color: 'bg-[#FF5A1F]', examples: 'Prime Factorization, Toggle Bits, Vehicle Count, Traffic Fine' },
+  { topic: '2D Matrices & Boundary Traversal', pct: 12, color: 'bg-[#FF5A1F]', examples: 'Rotate Matrix 90°, Spiral Matrix Traversal' },
+  { topic: 'Dynamic Programming (1D / 2D / Knapsack)', pct: 12, color: 'bg-[#FF5A1F]', examples: 'Kadane Maximum Subarray, Minimum Coins, Unique Paths' },
 ];
 
 export const VERDICT_GUIDE = [
-  { code: 'AC', name: 'Accepted', color: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10', meaning: 'All public & private test cases passed with exact formatting.' },
-  { code: 'PE', name: 'Presentation Error', color: 'text-amber-400 border-amber-500/30 bg-amber-500/10', meaning: 'Your LOGIC passed! Only extra/missing spaces, trailing newline, or case/debug print broke the exact diff.' },
-  { code: 'WA', name: 'Wrong Answer', color: 'text-rose-400 border-rose-500/30 bg-rose-500/10', meaning: 'Failed logic, boundary case (N=0, N=1, duplicates, negatives), integer overflow, or wrong spelling ("Impossible").' },
-  { code: 'TLE', name: 'Time Limit Exceeded', color: 'text-orange-400 border-orange-500/30 bg-orange-500/10', meaning: 'Algorithm too slow (e.g., O(N²) for N=10⁵). Switch to HashMap / Two-Pointer / Sieve / Fast I/O / C++.' },
-  { code: 'MLE', name: 'Memory Limit Exceeded', color: 'text-purple-400 border-purple-500/30 bg-purple-500/10', meaning: 'Allocated huge DP table or Python list. Compress DP to 1D or use bytearray for Sieve.' },
-  { code: 'RE', name: 'Runtime Error', color: 'text-pink-400 border-pink-500/30 bg-pink-500/10', meaning: 'Divide by zero, out-of-bounds index, Python RecursionError (setrecursionlimit!), or malformed EOF input.' },
-  { code: 'CE', name: 'Compile Error', color: 'text-slate-300 border-slate-500/30 bg-slate-500/10', meaning: 'Missing header, syntax error, or unsupported version feature (avoid C++23 features if judge is C++17).' },
+  { code: 'AC', name: 'Accepted', meaning: 'All public & private test cases passed with exact formatting.' },
+  { code: 'PE', name: 'Presentation Error', meaning: 'Your LOGIC passed! Only extra/missing spaces, trailing newline, or case/debug print broke the exact diff.' },
+  { code: 'WA', name: 'Wrong Answer', meaning: 'Failed logic, boundary case (N=0, N=1, duplicates, negatives), integer overflow, or wrong spelling ("Impossible").' },
+  { code: 'TLE', name: 'Time Limit Exceeded', meaning: 'Algorithm too slow (e.g., O(N²) for N=10⁵). Switch to HashMap / Two-Pointer / Sieve / Fast I/O / C++.' },
+  { code: 'MLE', name: 'Memory Limit Exceeded', meaning: 'Allocated huge DP table or Python list. Compress DP to 1D or use bytearray for Sieve.' },
+  { code: 'RE', name: 'Runtime Error', meaning: 'Divide by zero, out-of-bounds index, Python RecursionError (setrecursionlimit!), or malformed EOF input.' },
+  { code: 'CE', name: 'Compile Error', meaning: 'Missing header, syntax error, or unsupported version feature (avoid C++23 features if judge is C++17).' },
 ];
 
 export const PE_CHECKLIST = [
@@ -406,7 +405,7 @@ export const ROADMAP_WEEKS = [
       { id: 'w1-1', text: 'Solve DSA #1–#20 (Primes, GCD/LCM, Sieve, Base Conversions, Factorizations)' },
       { id: 'w1-2', text: 'Solve DSA #21–#30 (Modular Exp, Josephus, Climbing Stairs, Set Bits, Divisors)' },
       { id: 'w1-3', text: 'Practice EOF, comma-separated, and zero-trailing-space output in your main language' },
-      { id: 'w1-4', text: 'Solve 3 easy CodeVita PYQs: Zero Count, Consecutive Prime Sum, Philaland Coin' },
+      { id: 'w1-4', text: 'Solve Easy TAG PYQs: Chocolate Factory, Vehicle Count, Toggle Bits, Traffic Fine' },
     ],
   },
   {
@@ -415,28 +414,28 @@ export const ROADMAP_WEEKS = [
     items: [
       { id: 'w2-1', text: 'Solve DSA #31–#48 (Anagrams, Palindromes, Sliding Window, Brackets, RLE)' },
       { id: 'w2-2', text: 'Solve DSA #50–#65 (Group Anagrams, Word Break, Edit Distance, Smallest Window)' },
-      { id: 'w2-3', text: 'Solve CodeVita parsing PYQs: String Pair, Constellation, Elections' },
-      { id: 'w2-4', text: 'Solve TAG PYQs: Sweet Seventeen, Oddly Even, First Non-Repeating Char' },
+      { id: 'w2-3', text: 'Solve TAG string PYQs: Sweet Seventeen, Oddly Even, First Non-Repeating Char' },
+      { id: 'w2-4', text: 'Solve Longest Substring Without Repeating Chars and Prime Factorization Digit Sum' },
     ],
   },
   {
     week: 'Week 3',
-    focus: 'Arrays, Greedy, Prefix Sum & Binary Search',
+    focus: 'Arrays, Prefix Sum, Matrix & Sorting',
     items: [
       { id: 'w3-1', text: 'Solve DSA #66–#84 (Kadane, DNF, Rotate, Subarray Sum K, Two Sum, Leaders)' },
       { id: 'w3-2', text: 'Solve DSA #85–#100 (Intervals, Trapping Rain Water, Sliding Max, Equilibrium, Chocolate)' },
-      { id: 'w3-3', text: 'Solve CodeVita Greedy/Search PYQs: Minimum Gifts, Railway Station, Collecting Candies, Counting Rock Samples' },
-      { id: 'w3-4', text: 'Complete 1 full 90-minute offline-style TAG Mock in the TAG Test Lab tab (NO Google!)' },
+      { id: 'w3-3', text: 'Solve TAG array/matrix PYQs: Airport Security, Equilibrium, Rotate 90°, Spiral Matrix, Product Except Self' },
+      { id: 'w3-4', text: 'Run your first 90-minute offline simulation in the TAG Mock tab (no hints or lookup)' },
     ],
   },
   {
     week: 'Week 4',
-    focus: 'Graphs, DP, Simulation & Interview Polish',
+    focus: 'Dynamic Programming, Timed Mocks & Interview Prep',
     items: [
-      { id: 'w4-1', text: 'Master templates: Grid BFS / 0-1 BFS, Dijkstra, Tarjan Bridges, DSU, Subset Sum DP' },
-      { id: 'w4-2', text: 'Solve Hard CodeVita PYQs: Sai’s Mini Project, Desert Queen, X From Y, Critical Planets, Petrol Pump' },
-      { id: 'w4-3', text: 'Run a full 3–6 hr timed practice set simulating real CodeVita Zone round conditions' },
-      { id: 'w4-4', text: 'Revise OOPs, DBMS (ACID/Joins/Normalization), SQL queries, and rehearse explaining your code!' },
+      { id: 'w4-1', text: 'Solve TAG DP PYQs: Maximum Subarray (Kadane), Minimum Coins, Unique Paths, Subarray Sum Equals K' },
+      { id: 'w4-2', text: 'Run 2 full 90-minute TAG Mock sessions writing raw code in the plain scratchpad editor' },
+      { id: 'w4-3', text: 'Review every item on the Pre-Submit & Presentation Error checklist' },
+      { id: 'w4-4', text: 'Revise OOPs, DBMS (ACID/Joins/Normalization), SQL queries, and rehearse explaining your submitted code' },
     ],
   },
 ];

@@ -1,6 +1,10 @@
-export type SectionId = 'dsa' | 'codevita' | 'tag' | 'guide';
+export type SectionId = 'dsa' | 'tag' | 'mock' | 'rounds' | 'guide';
 
 export type QuestionStatus = 'unsolved' | 'revising' | 'solved';
+
+export type RoundStatus = 'pending' | 'in_progress' | 'cleared';
+
+export type OfferTier = 'pending' | 'ninja' | 'digital' | 'prime';
 
 export type DsaTopic = 'Basic Maths' | 'Strings' | 'Arrays';
 
@@ -41,6 +45,8 @@ export interface PyqProblem {
   zone: string;
   whereBadge: string;
   verificationNote: string;
+  sourceName?: string;
+  sourceUrl?: string;
   difficulty: Difficulty;
   topic: string[];
   roleOrTrack?: string;
@@ -56,6 +62,36 @@ export interface PyqProblem {
   spaceComplexity: string;
   pythonCode: string;
   cppCode: string;
+}
+
+export interface JobRoundTask {
+  id: string;
+  label: string;
+}
+
+export interface JobRound {
+  id: string;
+  code: string;
+  track: 'hiring' | 'championship';
+  title: string;
+  shortTitle: string;
+  mode: string;
+  duration: string;
+  target: string;
+  summary: string;
+  whatMatters: string[];
+  tasks: JobRoundTask[];
+  linkToSection?: SectionId;
+  linkLabel?: string;
+}
+
+export interface RoundEntry {
+  status: RoundStatus;
+  date: string;
+  location: string;
+  notes: string;
+  tasksDone: Record<string, boolean>;
+  updatedAt: string;
 }
 
 export interface ProgressEntry {
@@ -75,6 +111,8 @@ export interface PrepState {
   version: number;
   dsa: Record<number, ProgressEntry>;
   pyq: Record<string, ProgressEntry>;
+  rounds: Record<string, RoundEntry>;
+  offerTier: OfferTier;
   roadmapDone: Record<string, boolean>;
   peChecklistDone: Record<string, boolean>;
   dailySolved: Record<string, number>;

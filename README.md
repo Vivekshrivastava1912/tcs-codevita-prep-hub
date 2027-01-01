@@ -1,17 +1,18 @@
-# CodeVita Forge — TCS CodeVita & TAG Test Prep Hub
+# codevita.prep
 
-A fast, zero-backend preparation web app built with **React + TypeScript + Vite + Tailwind CSS** for cracking **TCS CodeVita**, the offline **TCS TAG Test**, and **Ninja / Digital / Prime** interviews.
+Minimal, zero-backend TCS CodeVita TAG Test and hiring preparation workspace built with **React, TypeScript, Vite, and Tailwind CSS**.
 
 ## Sections
 
-1. **100 DSA Practice Sheet** — All **98 verbatim questions** from the topic-wise DSA PDF (#1–48 & #50–99 with original page references and LeetCode search links), editable bonus slot **#49** (skipped in source PDF), and **#100 Chocolate Distribution Problem** (reconstructed from the PDF cutoff). Tracks Solved / Revising / Starred status, daily streak, personal notes, topic progress bars, Must-Do filter, and random unsolved picker.
-2. **CodeVita PYQs (Kab & Kaha Aaye)** — 18 verified TCS CodeVita & MockVita problems spanning Season 8–12 (including Season 12 Zone 1/2), with season/year/round/zone tags, full statements, verified sample I/O, Presentation Error traps, and Python 3 + C++17 solutions.
-3. **TCS TAG Test Lab** — 12 TCS TAG / Digital / Prime / NQT coding PYQs with role/drive tags, verified sample I/O, solutions, and a built-in **90-minute proctored mock simulator** (2 random questions, hints & code hidden).
-4. **Master Guide (Playbook)** — Complete selection pipeline (Registration → MockVita → Round 1 → Plagiarism Check → TAG Test → TR/MR/HR → Ninja/Digital/Prime), topic weightage, Judge Verdict Decoder, interactive Presentation Error checklist, copy-ready Python / C++ / Java template vault, 4-week roadmap, and interview cheat sheet.
+1. **DSA 100** — All 98 verbatim problems from the topic-wise DSA PDF (#1–48 & #50–99 with page numbers), editable bonus slot **#49** (skipped in source PDF), and **#100 Chocolate Distribution Problem** (reconstructed from the PDF cutoff). Every item links directly to a matching **LeetCode** problem (`Exact` or `Similar`) and tracks Solved / Revising / Starred status, notes, and daily streak.
+2. **TAG PYQs** — 18 job-focused TCS TAG / NQT / Digital / Prime coding problems backed by trusted archives (GeeksforGeeks, PrepInsta, LeetCode Discuss), each with verified sample I/O, direct LeetCode link, formatting traps, and Python 3 / C++17 solutions.
+3. **TAG Mock** — Dedicated **90-minute offline TCS iON mock simulator** (2 random problems, plain no-autocomplete scratchpad editor, locked solutions, countdown timer, and pre-submit checklist).
+4. **Job Rounds** — Interactive clickable tracker covering every round from Registration and CodeVita Round 1 to Plagiarism Audit, TCS TAG Test, TR/MR/HR Interview, Final Offer (Ninja / Digital / Prime), and the optional Championship Track.
+5. **Playbook** — Selection pipeline, exam format, historical topic weightage, judge verdict decoder, pre-submit Presentation Error checklist, reusable Python / C++ / Java templates, 4-week study plan, and interview cheat sheet.
 
 ## Persistence
 
-All progress, notes, custom slot #49, checklists, streak, and theme preference auto-save in browser `localStorage` with one-click **Export / Import JSON** backup.
+All progress, round statuses, task checklists, dates, venues, personal notes, and theme preference auto-save locally in browser `localStorage` with one-click JSON export and import.
 
 ## Development
 

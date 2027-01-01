@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import {
-  BookOpen,
-  Code2,
+  CheckSquare,
   Compass,
   Download,
   ListChecks,
@@ -9,23 +8,26 @@ import {
   RotateCcw,
   ShieldCheck,
   Sun,
-  Trophy,
+  Timer,
   Upload,
 } from 'lucide-react';
-import { CODEVITA_PYQS } from './data/codevitaPyqs';
 import { DSA_QUESTIONS } from './data/dsaQuestions';
+import { JOB_ROUNDS } from './data/jobRounds';
 import { TAG_PYQS } from './data/tagPyqs';
 import { DsaSection } from './components/DsaSection';
 import { GuideSection } from './components/GuideSection';
+import { JobRoundsSection } from './components/JobRoundsSection';
 import { PyqSection } from './components/PyqSection';
+import { TagMockSection } from './components/TagMockSection';
 import { usePrepStore } from './hooks/usePrepStore';
 import { SectionId } from './types';
 
 const NAV_ITEMS: Array<{ id: SectionId; label: string; short: string; icon: typeof ListChecks }> = [
-  { id: 'dsa', label: '100 DSA Sheet', short: 'DSA', icon: ListChecks },
-  { id: 'codevita', label: 'CodeVita PYQs', short: 'PYQs', icon: Trophy },
-  { id: 'tag', label: 'TAG Test Lab', short: 'TAG', icon: ShieldCheck },
-  { id: 'guide', label: 'Master Guide', short: 'Guide', icon: Compass },
+  { id: 'dsa', label: 'DSA 100', short: 'DSA', icon: ListChecks },
+  { id: 'tag', label: 'TAG PYQs', short: 'PYQs', icon: ShieldCheck },
+  { id: 'mock', label: 'TAG Mock', short: 'Mock', icon: Timer },
+  { id: 'rounds', label: 'Job Rounds', short: 'Rounds', icon: CheckSquare },
+  { id: 'guide', label: 'Playbook', short: 'Guide', icon: Compass },
 ];
 
 export default function App() {
@@ -37,20 +39,24 @@ export default function App() {
 
   const notify = (msg: string) => {
     setToast(msg);
-    window.setTimeout(() => setToast(null), 2600);
+    window.setTimeout(() => setToast(null), 2400);
   };
 
   const dsaSolved = DSA_QUESTIONS.filter(
     (q) => !q.isMissingSlot && store.getDsa(q.no).status === 'solved'
   ).length;
-  const cvSolved = CODEVITA_PYQS.filter((p) => store.getPyq(p.id).status === 'solved').length;
   const tagSolved = TAG_PYQS.filter((p) => store.getPyq(p.id).status === 'solved').length;
+  const hiringTotal = JOB_ROUNDS.filter((r) => r.track === 'hiring').length;
+  const roundsCleared = JOB_ROUNDS.filter(
+    (r) => r.track === 'hiring' && store.getRound(r.id).status === 'cleared'
+  ).length;
 
   const badgeCounts: Record<SectionId, string> = {
     dsa: `${dsaSolved}/99`,
-    codevita: `${cvSolved}/${CODEVITA_PYQS.length}`,
     tag: `${tagSolved}/${TAG_PYQS.length}`,
-    guide: 'Playbook',
+    mock: '90m',
+    rounds: `${roundsCleared}/${hiringTotal}`,
+    guide: 'Ref',
   };
 
   const handleExport = () => {
@@ -58,10 +64,10 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `codevita-forge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `codevita-prep-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    notify('Progress backup exported as JSON.');
+    notify('Backup exported as JSON.');
   };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -70,7 +76,7 @@ export default function App() {
     const reader = new FileReader();
     reader.onload = () => {
       const res = store.importJson(String(reader.result ?? ''));
-      if (res.ok) notify('Progress restored successfully!');
+      if (res.ok) notify('Backup restored.');
       else notify(res.error ?? 'Failed to import backup.');
     };
     reader.readAsText(file);
@@ -78,52 +84,45 @@ export default function App() {
   };
 
   const handleReset = () => {
-    if (window.confirm('Reset ALL saved progress, notes, and checklists? Export a backup first if needed.')) {
+    if (window.confirm('Reset all saved progress, rounds, notes, and checklists?')) {
       store.resetAll();
       notify('All progress reset.');
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-obsidian-950 text-slate-900 dark:text-slate-100 transition-colors">
-      {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-obsidian-800 bg-white/90 dark:bg-obsidian-950/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
-              <Code2 className="w-5 h-5 text-white" />
-            </div>
-            <div className="min-w-0">
-              <div className="font-display font-bold text-base sm:text-lg leading-none tracking-tight truncate">
-                CodeVita <span className="text-cyan-500">Forge</span>
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate hidden sm:block">
-                100 DSA Tracker • PYQs • TAG Lab • Guide
-              </div>
-            </div>
-          </div>
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] dark:bg-black text-[#111111] dark:text-[#F5F5F5] transition-colors">
+      {/* Header */}
+      <header className="sticky top-0 z-30 micro-border-b bg-[#FAFAFA]/95 dark:bg-black/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <button
+            onClick={() => setSection('dsa')}
+            className="flex items-center gap-2 shrink-0 text-left"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#FF5A1F]" />
+            <span className="font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-white">
+              codevita<span className="text-[#FF5A1F]">.</span>prep
+            </span>
+          </button>
 
-          {/* Desktop 4-Section Nav */}
-          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800">
-            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-6 h-full">
+            {NAV_ITEMS.map(({ id, label }) => {
               const active = section === id;
               return (
                 <button
                   key={id}
                   onClick={() => setSection(id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
+                  className={`h-full inline-flex items-center gap-2 text-xs font-medium transition-colors border-b-2 ${
                     active
-                      ? 'bg-white dark:bg-obsidian-800 text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'border-[#FF5A1F] text-zinc-900 dark:text-white'
+                      : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${active ? 'text-cyan-500' : ''}`} />
                   <span>{label}</span>
                   <span
-                    className={`font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
-                      active
-                        ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
-                        : 'bg-slate-200/70 dark:bg-obsidian-800 text-slate-500 dark:text-slate-400'
+                    className={`font-mono text-[10px] ${
+                      active ? 'text-[#FF5A1F]' : 'text-zinc-400 dark:text-zinc-600'
                     }`}
                   >
                     {badgeCounts[id]}
@@ -133,8 +132,8 @@ export default function App() {
             })}
           </nav>
 
-          {/* Utility Buttons */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Utilities */}
+          <div className="flex items-center gap-1 shrink-0">
             <input
               ref={fileRef}
               type="file"
@@ -144,29 +143,29 @@ export default function App() {
             />
             <button
               onClick={handleExport}
-              className="p-2 rounded-lg border border-slate-200 dark:border-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-cyan-500 hover:border-cyan-500/40 transition-colors"
-              title="Export progress JSON"
+              className="p-2 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              title="Export backup JSON"
             >
               <Download className="w-4 h-4" />
             </button>
             <button
               onClick={() => fileRef.current?.click()}
-              className="p-2 rounded-lg border border-slate-200 dark:border-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-cyan-500 hover:border-cyan-500/40 transition-colors"
-              title="Import progress JSON"
+              className="p-2 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              title="Import backup JSON"
             >
               <Upload className="w-4 h-4" />
             </button>
             <button
               onClick={handleReset}
-              className="p-2 rounded-lg border border-slate-200 dark:border-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-rose-500 hover:border-rose-500/40 transition-colors hidden sm:inline-flex"
+              className="p-2 rounded-md text-zinc-500 hover:text-[#FF5A1F] transition-colors hidden sm:inline-flex"
               title="Reset all progress"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
             <button
               onClick={store.toggleTheme}
-              className="p-2 rounded-lg border border-slate-200 dark:border-obsidian-800 text-slate-600 dark:text-slate-300 hover:text-amber-500 hover:border-amber-500/40 transition-colors"
-              title="Toggle dark/light mode"
+              className="p-2 rounded-md text-zinc-500 hover:text-[#FF5A1F] transition-colors"
+              title="Toggle theme"
             >
               {store.state.theme === 'dark' ? (
                 <Sun className="w-4 h-4" />
@@ -177,21 +176,21 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile / Tablet 4-Section Nav */}
-        <div className="lg:hidden border-t border-slate-200 dark:border-obsidian-800 px-3 py-2 flex gap-1.5 overflow-x-auto">
+        {/* Mobile Nav */}
+        <div className="lg:hidden micro-border-t px-2 flex gap-1 overflow-x-auto">
           {NAV_ITEMS.map(({ id, short, icon: Icon }) => {
             const active = section === id;
             return (
               <button
                 key={id}
                 onClick={() => setSection(id)}
-                className={`flex-1 min-w-[78px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex-1 min-w-[64px] inline-flex items-center justify-center gap-1 py-2.5 text-[11px] font-medium border-b-2 transition-colors ${
                   active
-                    ? 'bg-cyan-500 text-slate-950'
-                    : 'bg-slate-100 dark:bg-obsidian-900 text-slate-600 dark:text-slate-400'
+                    ? 'border-[#FF5A1F] text-zinc-900 dark:text-white'
+                    : 'border-transparent text-zinc-500'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#FF5A1F]' : ''}`} />
                 <span>{short}</span>
               </button>
             );
@@ -199,8 +198,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      {/* Main */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
         {section === 'dsa' && (
           <DsaSection
             getDsa={store.getDsa}
@@ -211,17 +210,6 @@ export default function App() {
             setCustom49={store.setCustom49}
             streak={store.streak}
             todayCount={store.todayCount}
-          />
-        )}
-
-        {section === 'codevita' && (
-          <PyqSection
-            mode="codevita"
-            problems={CODEVITA_PYQS}
-            getPyq={store.getPyq}
-            setPyqStatus={store.setPyqStatus}
-            togglePyqStar={store.togglePyqStar}
-            setPyqNote={store.setPyqNote}
           />
         )}
 
@@ -236,6 +224,27 @@ export default function App() {
           />
         )}
 
+        {section === 'mock' && (
+          <TagMockSection
+            getPyq={store.getPyq}
+            setPyqStatus={store.setPyqStatus}
+            peChecklistDone={store.state.peChecklistDone}
+            togglePeCheck={store.togglePeCheck}
+          />
+        )}
+
+        {section === 'rounds' && (
+          <JobRoundsSection
+            getRound={store.getRound}
+            setRoundStatus={store.setRoundStatus}
+            toggleRoundTask={store.toggleRoundTask}
+            updateRoundMeta={store.updateRoundMeta}
+            offerTier={store.state.offerTier}
+            setOfferTier={store.setOfferTier}
+            onNavigate={setSection}
+          />
+        )}
+
         {section === 'guide' && (
           <GuideSection
             roadmapDone={store.state.roadmapDone}
@@ -247,21 +256,15 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 dark:border-obsidian-800 py-5 px-4 sm:px-6 text-center text-xs text-slate-500 dark:text-slate-400">
+      <footer className="micro-border-t py-5 px-4 sm:px-6 text-[11px] font-mono text-zinc-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-cyan-500" />
-            <span>
-              <strong>CodeVita Forge</strong> — Built for TCS CodeVita & TAG Test preparation.
-            </span>
-          </div>
-          <span>All progress & notes auto-save locally in your browser (use Export JSON to back up).</span>
+          <span>codevita.prep — TCS TAG Test, DSA 100 & Hiring Tracker</span>
+          <span>Auto-saved locally in browser • Export JSON for backup</span>
         </div>
       </footer>
 
-      {/* Toast */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold shadow-xl border border-slate-700 dark:border-slate-200">
+        <div className="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-md bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-medium micro-border">
           {toast}
         </div>
       )}

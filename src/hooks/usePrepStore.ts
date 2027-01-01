@@ -1,12 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CustomSlot, PrepState, ProgressEntry, QuestionStatus } from '../types';
+import {
+  CustomSlot,
+  OfferTier,
+  PrepState,
+  ProgressEntry,
+  QuestionStatus,
+  RoundEntry,
+  RoundStatus,
+} from '../types';
 
-const STORAGE_KEY = 'codevita_forge_state_v1';
+const STORAGE_KEY = 'codevita_prep_state_v2';
+const LEGACY_KEY = 'codevita_forge_state_v1';
 
 const defaultState: PrepState = {
-  version: 1,
+  version: 2,
   dsa: {},
   pyq: {},
+  rounds: {},
+  offerTier: 'pending',
   roadmapDone: {},
   peChecklistDone: {},
   dailySolved: {},
@@ -16,6 +27,15 @@ const defaultState: PrepState = {
     leetcodeUrl: '',
   },
   theme: 'dark',
+};
+
+const emptyRound: RoundEntry = {
+  status: 'pending',
+  date: '',
+  location: '',
+  notes: '',
+  tasksDone: {},
+  updatedAt: '',
 };
 
 function todayKey(): string {
@@ -28,14 +48,17 @@ function todayKey(): string {
 
 function loadState(): PrepState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_KEY);
     if (!raw) return defaultState;
     const parsed = JSON.parse(raw) as Partial<PrepState>;
     return {
       ...defaultState,
       ...parsed,
+      version: 2,
       dsa: parsed.dsa ?? {},
       pyq: parsed.pyq ?? {},
+      rounds: parsed.rounds ?? {},
+      offerTier: parsed.offerTier ?? 'pending',
       roadmapDone: parsed.roadmapDone ?? {},
       peChecklistDone: parsed.peChecklistDone ?? {},
       dailySolved: parsed.dailySolved ?? {},
@@ -53,7 +76,6 @@ function computeStreak(dailySolved: Record<string, number>): { streak: number; t
   let streak = 0;
   const cursor = new Date();
   if (todayCount === 0) {
-    // Allow keeping streak alive if solved yesterday
     cursor.setDate(cursor.getDate() - 1);
   }
   for (let i = 0; i < 365; i++) {
@@ -96,6 +118,8 @@ export function usePrepStore() {
 
   const getPyq = (id: string): ProgressEntry =>
     state.pyq[id] ?? { status: 'unsolved', starred: false, note: '', updatedAt: '' };
+
+  const getRound = (id: string): RoundEntry => state.rounds[id] ?? emptyRound;
 
   const setDsaStatus = (no: number, status: QuestionStatus) => {
     setState((prev) => {
@@ -191,6 +215,56 @@ export function usePrepStore() {
     });
   };
 
+  const setRoundStatus = (id: string, status: RoundStatus) => {
+    setState((prev) => {
+      const existing = prev.rounds[id] ?? emptyRound;
+      return {
+        ...prev,
+        rounds: {
+          ...prev.rounds,
+          [id]: { ...existing, status, updatedAt: new Date().toISOString() },
+        },
+      };
+    });
+  };
+
+  const toggleRoundTask = (roundId: string, taskId: string) => {
+    setState((prev) => {
+      const existing = prev.rounds[roundId] ?? emptyRound;
+      return {
+        ...prev,
+        rounds: {
+          ...prev.rounds,
+          [roundId]: {
+            ...existing,
+            tasksDone: { ...existing.tasksDone, [taskId]: !existing.tasksDone[taskId] },
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      };
+    });
+  };
+
+  const updateRoundMeta = (
+    roundId: string,
+    patch: Partial<Pick<RoundEntry, 'date' | 'location' | 'notes'>>
+  ) => {
+    setState((prev) => {
+      const existing = prev.rounds[roundId] ?? emptyRound;
+      return {
+        ...prev,
+        rounds: {
+          ...prev.rounds,
+          [roundId]: { ...existing, ...patch, updatedAt: new Date().toISOString() },
+        },
+      };
+    });
+  };
+
+  const setOfferTier = (offerTier: OfferTier) => {
+    setState((prev) => ({ ...prev, offerTier }));
+  };
+
   const toggleRoadmap = (id: string) => {
     setState((prev) => ({
       ...prev,
@@ -224,8 +298,11 @@ export function usePrepStore() {
       setState({
         ...defaultState,
         ...parsed,
+        version: 2,
         dsa: parsed.dsa ?? {},
         pyq: parsed.pyq ?? {},
+        rounds: parsed.rounds ?? {},
+        offerTier: parsed.offerTier ?? 'pending',
         roadmapDone: parsed.roadmapDone ?? {},
         peChecklistDone: parsed.peChecklistDone ?? {},
         dailySolved: parsed.dailySolved ?? {},
@@ -253,12 +330,17 @@ export function usePrepStore() {
     todayCount,
     getDsa,
     getPyq,
+    getRound,
     setDsaStatus,
     toggleDsaStar,
     setDsaNote,
     setPyqStatus,
     togglePyqStar,
     setPyqNote,
+    setRoundStatus,
+    toggleRoundTask,
+    updateRoundMeta,
+    setOfferTier,
     toggleRoadmap,
     togglePeCheck,
     setCustom49,

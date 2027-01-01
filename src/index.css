@@ -8,40 +8,52 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
-  /* Custom subtle scrollbars */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
+    background: rgba(120, 120, 120, 0.28);
     border-radius: 9999px;
   }
-  .dark ::-webkit-scrollbar-thumb {
-    background: rgba(71, 85, 105, 0.55);
-  }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 116, 139, 0.65);
+    background: rgba(255, 90, 31, 0.55);
   }
 }
 
-.font-display {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-}
-
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.dark .bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Micro hairline borders (sub-pixel feel on high-DPI displays) */
+@layer utilities {
+  .micro-border {
+    border: 0.5px solid rgba(0, 0, 0, 0.08);
+  }
+  .dark .micro-border {
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+  }
+  .micro-border-b {
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  }
+  .dark .micro-border-b {
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+  }
+  .micro-border-t {
+    border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  }
+  .dark .micro-border-t {
+    border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+  }
+  .micro-border-l {
+    border-left: 0.5px solid rgba(0, 0, 0, 0.08);
+  }
+  .dark .micro-border-l {
+    border-left: 0.5px solid rgba(255, 255, 255, 0.08);
+  }
+  .micro-divide-y > :not([hidden]) ~ :not([hidden]) {
+    border-top: 0.5px solid rgba(0, 0, 0, 0.06);
+  }
+  .dark .micro-divide-y > :not([hidden]) ~ :not([hidden]) {
+    border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+  }
 }

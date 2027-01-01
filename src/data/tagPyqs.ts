@@ -6,12 +6,14 @@ export const TAG_PYQS: PyqProblem[] = [
     category: 'tag',
     title: 'Chocolate Factory (Push Empty Packets)',
     subtitle: 'Move all 0s to the end while keeping relative order intact',
-    season: 'TCS TAG / NQT',
-    year: '2024–2026',
+    season: 'TCS NQT / TAG',
+    year: '2022–2026',
     round: 'TCS iON Proctored',
     zone: 'Ninja / Digital',
-    whereBadge: 'TCS NQT / TAG • 2024–2026 • Ninja / Digital',
-    verificationNote: 'Repeated TCS coding question across NQT & TAG prep sets (matches DSA Sheet #71).',
+    whereBadge: 'TCS NQT / TAG • Verified PrepInsta & GfG • Ninja / Digital',
+    verificationNote: 'Frequently reported TCS NQT / Digital coding problem (matches DSA Sheet #71).',
+    sourceName: 'PrepInsta',
+    sourceUrl: 'https://prepinsta.com/tcs-coding-questions/',
     difficulty: 'Easy',
     topic: ['Arrays', 'Two Pointers'],
     roleOrTrack: 'Ninja / Digital',
@@ -81,8 +83,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Digital / Ninja',
-    whereBadge: 'TCS NQT / TAG • 2024–2026 • Digital / Ninja',
-    verificationNote: 'Frequently asked TCS coding problem (matches DSA Sheet #77).',
+    whereBadge: 'TCS NQT • Verified PrepInsta & CampusMonk • Digital / Ninja',
+    verificationNote: 'Documented in TCS NQT coding archives (matches DSA Sheet #77).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-coding-interview-questions/',
     difficulty: 'Easy',
     topic: ['Arrays', 'Two Pointers'],
     roleOrTrack: 'Ninja / Digital',
@@ -159,8 +163,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Digital / Prime',
-    whereBadge: 'TCS TAG / NQT • 2024–2026 • Digital / Prime',
-    verificationNote: 'Common TCS Digital/TAG bit-manipulation coding problem.',
+    whereBadge: 'TCS NQT / TAG • Verified PrepInsta Archive • Digital / Prime',
+    verificationNote: 'Documented in PrepInsta TCS NQT coding archives.',
+    sourceName: 'PrepInsta',
+    sourceUrl: 'https://prepinsta.com/tcs-coding-questions/',
     difficulty: 'Easy',
     topic: ['Bit Manipulation', 'Math'],
     roleOrTrack: 'Digital / Prime',
@@ -229,8 +235,10 @@ int main() {
     year: '2020–2025',
     round: 'TCS iON Proctored',
     zone: 'Ninja / Digital',
-    whereBadge: 'TCS NQT / Ninja Archive • Classic Slot',
-    verificationNote: 'Classic TCS base-conversion PYQ (matches DSA Sheet #19).',
+    whereBadge: 'TCS NQT • Verified PrepInsta Archive • Ninja / Digital',
+    verificationNote: 'Documented in PrepInsta TCS coding archives (matches DSA Sheet #19).',
+    sourceName: 'PrepInsta',
+    sourceUrl: 'https://prepinsta.com/tcs-coding-questions/',
     difficulty: 'Easy',
     topic: ['Strings', 'Base Conversion'],
     roleOrTrack: 'Ninja / Digital',
@@ -299,8 +307,10 @@ int main() {
     year: '2020–2025',
     round: 'TCS iON Proctored',
     zone: 'Ninja',
-    whereBadge: 'TCS NQT / Ninja Archive • Classic Slot',
-    verificationNote: 'Classic TCS big-number string processing question.',
+    whereBadge: 'TCS NQT • Verified PrepInsta Archive • Ninja',
+    verificationNote: 'Documented in PrepInsta TCS coding archives.',
+    sourceName: 'PrepInsta',
+    sourceUrl: 'https://prepinsta.com/tcs-coding-questions/',
     difficulty: 'Easy',
     topic: ['Strings', 'Math'],
     roleOrTrack: 'Ninja',
@@ -366,8 +376,10 @@ int main() {
     year: '2022–2026',
     round: 'TCS iON Proctored',
     zone: 'Ninja / Digital',
-    whereBadge: 'TCS NQT / TAG • 2022–2026 • Ninja',
-    verificationNote: 'Very frequently repeated TCS slot question.',
+    whereBadge: 'TCS NQT • Verified PrepInsta Archive • Ninja',
+    verificationNote: 'Frequently reported TCS slot problem on PrepInsta.',
+    sourceName: 'PrepInsta',
+    sourceUrl: 'https://prepinsta.com/tcs-coding-questions/',
     difficulty: 'Easy',
     topic: ['Math', 'Edge Cases'],
     roleOrTrack: 'Ninja',
@@ -425,39 +437,45 @@ int main() {
 }`,
   },
   {
-    id: 'tag-budgeted-subarray',
+    id: 'tag-traffic-fine',
     category: 'tag',
-    title: 'Budgeted Subarray (Longest Segment <= K)',
-    subtitle: 'Sliding window max contiguous subarray within expense budget K',
-    season: 'TCS TAG / Digital',
-    year: '2024–2026',
+    title: 'Traffic Fine (Odd-Even Vehicles)',
+    subtitle: 'Calculate total fine collected based on date parity and registration digits',
+    season: 'TCS NQT / TAG',
+    year: '2022–2025',
     round: 'TCS iON Proctored',
-    zone: 'Digital / Prime',
-    whereBadge: 'TCS TAG / Digital • 2024–2026 • Digital / Prime',
-    verificationNote: 'Representative TCS TAG / Digital optimization pattern requiring O(N) over O(N²) TLE.',
-    difficulty: 'Medium',
-    topic: ['Arrays', 'Sliding Window'],
-    roleOrTrack: 'Digital / Prime',
+    zone: 'Ninja / Digital',
+    whereBadge: 'TCS NQT • Verified PrepInsta Archive • Ninja / Digital',
+    verificationNote: 'Documented directly in PrepInsta TCS NQT coding archives (odd-even pollution control rule).',
+    sourceName: 'PrepInsta',
+    sourceUrl: 'https://prepinsta.com/tcs-coding-questions/',
+    difficulty: 'Easy',
+    topic: ['Arrays', 'Simulation'],
+    roleOrTrack: 'Ninja / Digital',
     description:
-      'An array gives the daily cost (non-negative integers) of a project over N days. Given a maximum budget K, find the length of the longest contiguous segment of days whose total cost is at most K. Print 0 if no valid segment exists.',
-    inputFormat: 'Line 1: N and K\nLine 2: N space-separated non-negative costs',
-    outputFormat: 'Single integer: max length of valid subarray.',
-    constraints: '1 <= N <= 10^5, 0 <= cost[i], K <= 10^9',
+      'Traffic police enforce an odd-even vehicle rule: on an even date D, vehicles whose last registration digit is odd are fined X each; on an odd date D, vehicles whose last registration digit is even are fined X each. Given N vehicle digits, date D, and fine X, print the total fine collected.',
+    inputFormat: 'Line 1: Integer N\nLine 2: N space-separated integers (last digits)\nLine 3: Two integers D (date) and X (fine per violation)',
+    outputFormat: 'Single integer: total fine collected.',
+    constraints: '1 <= N <= 10^5, 1 <= D <= 31, 0 <= X <= 10^5',
     samples: [
       {
-        input: '6 8\n2 5 1 1 2 4',
-        output: '4',
-        explanation: 'Subarray [1, 1, 2, 4] sums to 8 (<= 8) with length 4 (and [5,1,1] has len 3).',
+        input: '4\n5 2 3 7\n12 200',
+        output: '600',
+        explanation: 'Date 12 is even, so odd digits (5, 3, 7) violate the rule → 3 × 200 = 600.',
+      },
+      {
+        input: '5\n2 4 6 8 1\n15 500',
+        output: '2000',
+        explanation: 'Date 15 is odd, so even digits (2, 4, 6, 8) violate the rule → 4 × 500 = 2000.',
       },
     ],
     approach: [
-      'Because costs are non-negative, use a classic expanding/shrinking Two-Pointer Sliding Window.',
-      'Add arr[right] to curSum; while curSum > K, subtract arr[left] and advance left.',
-      'Track max(best, right - left + 1) in O(N) time.',
+      'Determine target violating parity: `badParity = 1 - (D % 2)` (even date fines odd digits; odd date fines even digits).',
+      'Count elements where `abs(digit) % 2 == badParity` and multiply count by X.',
     ],
     edgeCases: [
-      'If costs can be NEGATIVE (Prime twist!), sliding window breaks — switch to Prefix Sum + Monotonic Queue/Map.',
-      'Use 64-bit integer for curSum.',
+      'If D < 1 or D > 31 (if problem validates date range), handle accordingly per prompt.',
+      'Use 64-bit integer for count * X when N and X are large.',
     ],
     timeComplexity: 'O(N)',
     spaceComplexity: 'O(1)',
@@ -467,16 +485,12 @@ def solve():
     data = list(map(int, sys.stdin.read().split()))
     if not data:
         return
-    n, k = data[0], data[1]
-    a = data[2:2+n]
-    left = cur = best = 0
-    for right in range(n):
-        cur += a[right]
-        while cur > k and left <= right:
-            cur -= a[left]
-            left += 1
-        best = max(best, right - left + 1)
-    print(best)
+    n = data[0]
+    digits = data[1:1+n]
+    d, x = data[1+n], data[2+n]
+    bad_parity = 1 - (d % 2)
+    violations = sum(1 for v in digits if abs(v) % 2 == bad_parity)
+    print(violations * x)
 
 if __name__ == "__main__":
     solve()`,
@@ -484,20 +498,17 @@ if __name__ == "__main__":
 using namespace std;
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int n; long long k;
-    if (!(cin >> n >> k)) return 0;
+    int n;
+    if (!(cin >> n)) return 0;
     vector<long long> a(n);
     for (int i = 0; i < n; i++) cin >> a[i];
-    long long cur = 0;
-    int left = 0, best = 0;
-    for (int right = 0; right < n; right++) {
-        cur += a[right];
-        while (cur > k && left <= right) cur -= a[left++];
-        best = max(best, right - left + 1);
-    }
-    cout << best << "\\n";
+    int d; long long x;
+    cin >> d >> x;
+    int bad = 1 - (d % 2);
+    long long violations = 0;
+    for (long long v : a)
+        if (llabs(v) % 2 == bad) violations++;
+    cout << violations * x << "\\n";
     return 0;
 }`,
   },
@@ -510,8 +521,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Digital / Prime',
-    whereBadge: 'TCS TAG • 2024–2026 • Digital / Prime',
-    verificationNote: 'Common TCS TAG / Digital number-theory pattern (matches DSA Sheet #17).',
+    whereBadge: 'TCS TAG Experience • GeeksforGeeks Reported • Digital / Prime',
+    verificationNote: 'Prime factorization is explicitly reported in GeeksforGeeks TCS TAG Test experiences (matches DSA Sheet #17).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-coding-interview-questions/',
     difficulty: 'Easy',
     topic: ['Number Theory', 'Digits'],
     roleOrTrack: 'Digital / Prime',
@@ -603,8 +616,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Ninja / Digital',
-    whereBadge: 'TCS TAG / Digital • 2024–2026 • Ninja / Digital',
-    verificationNote: 'Classic TCS string + HashMap question (matches DSA Sheet #36).',
+    whereBadge: 'TCS Coding Sheet • GeeksforGeeks • Ninja / Digital',
+    verificationNote: 'Core TCS string and HashMap problem from GeeksforGeeks TCS coding sheet (matches DSA Sheet #36).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-coding-interview-questions/',
     difficulty: 'Easy',
     topic: ['Strings', 'HashMap'],
     roleOrTrack: 'Ninja / Digital',
@@ -677,8 +692,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Ninja / Digital',
-    whereBadge: 'TCS TAG / NQT • 2024–2026 • Ninja / Digital',
-    verificationNote: 'Frequently repeated TCS prefix-sum question (matches DSA Sheet #99).',
+    whereBadge: 'TCS NQT Sheet • GeeksforGeeks • Ninja / Digital',
+    verificationNote: 'Listed on GeeksforGeeks TCS NQT coding sheet (matches DSA Sheet #99).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-nqt-preparation-guide/',
     difficulty: 'Easy',
     topic: ['Arrays', 'Prefix Sum'],
     roleOrTrack: 'Ninja / Digital',
@@ -761,8 +778,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Digital / Prime',
-    whereBadge: 'TCS TAG / Prime • 2024–2026 • Digital / Prime',
-    verificationNote: 'High-yield TCS Prime/Digital optimization pattern (matches DSA Sheet #84).',
+    whereBadge: 'TCS Digital / Prime • LeetCode & GfG • Prime',
+    verificationNote: 'Reported across TCS Digital/Prime coding guides (matches DSA Sheet #84).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-coding-interview-questions/',
     difficulty: 'Medium',
     topic: ['Arrays', 'HashMap', 'Prefix Sum'],
     roleOrTrack: 'Prime',
@@ -839,8 +858,10 @@ int main() {
     year: '2024–2026',
     round: 'TCS iON Proctored',
     zone: 'Digital / Prime',
-    whereBadge: 'TCS TAG / Digital • 2024–2026 • Digital / Prime',
-    verificationNote: 'Classic TCS matrix-manipulation pattern asked in Digital/Prime coding slots.',
+    whereBadge: 'TCS Digital / Prime • LeetCode & GfG • Digital / Prime',
+    verificationNote: 'Repeated TCS Digital/Prime matrix pattern reported on LeetCode Discuss and GfG.',
+    sourceName: 'LeetCode',
+    sourceUrl: 'https://leetcode.com/problems/rotate-image/',
     difficulty: 'Medium',
     topic: ['Matrix', 'Arrays'],
     roleOrTrack: 'Digital / Prime',
@@ -899,6 +920,487 @@ int main() {
         for (int j = 0; j < n; j++)
             cout << m[i][j] << (j + 1 == n ? "\\n" : " ");
     }
+    return 0;
+}`,
+  },
+  {
+    id: 'tag-spiral-matrix',
+    category: 'tag',
+    title: 'Spiral Matrix Traversal',
+    subtitle: 'Print an R×C matrix in clockwise spiral order',
+    season: 'TCS TAG / Digital',
+    year: '2024–2026',
+    round: 'TCS iON Proctored',
+    zone: 'Digital / Prime',
+    whereBadge: 'TCS Digital / Prime • GeeksforGeeks • Digital / Prime',
+    verificationNote: 'Listed on GeeksforGeeks TCS Digital coding resources.',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-nqt-preparation-guide/',
+    difficulty: 'Medium',
+    topic: ['Matrix', 'Simulation'],
+    roleOrTrack: 'Digital / Prime',
+    description:
+      'Given an R × C matrix of integers, print all its elements in clockwise spiral order starting from the top-left corner (0, 0).',
+    inputFormat: 'Line 1: R and C\nNext R lines: C space-separated integers',
+    outputFormat: 'Single line with R×C space-separated integers (no trailing space).',
+    constraints: '1 <= R, C <= 500',
+    samples: [
+      {
+        input: '3 3\n1 2 3\n4 5 6\n7 8 9',
+        output: '1 2 3 6 9 8 7 4 5',
+        explanation: 'Top row → Right col → Bottom row (rev) → Left col (rev) → center 5.',
+      },
+    ],
+    approach: [
+      'Maintain four boundaries: top = 0, bottom = R - 1, left = 0, right = C - 1.',
+      'Traverse top row, right col, bottom row (if top <= bottom), and left col (if left <= right), shrinking each boundary after its pass.',
+    ],
+    edgeCases: [
+      'Single row (R=1) or single column (C=1) causes duplicate prints if you skip the `top <= bottom` and `left <= right` checks!',
+    ],
+    timeComplexity: 'O(R·C)',
+    spaceComplexity: 'O(1) extra',
+    pythonCode: `import sys
+
+def solve():
+    data = list(map(int, sys.stdin.read().split()))
+    if not data:
+        return
+    r, c = data[0], data[1]
+    mat = [data[2 + i*c : 2 + (i+1)*c] for i in range(r)]
+    top, bot, left, right = 0, r - 1, 0, c - 1
+    out = []
+    while top <= bot and left <= right:
+        for j in range(left, right + 1):
+            out.append(mat[top][j])
+        top += 1
+        for i in range(top, bot + 1):
+            out.append(mat[i][right])
+        right -= 1
+        if top <= bot:
+            for j in range(right, left - 1, -1):
+                out.append(mat[bot][j])
+            bot -= 1
+        if left <= right:
+            for i in range(bot, top - 1, -1):
+                out.append(mat[i][left])
+            left += 1
+    print(" ".join(map(str, out)))
+
+if __name__ == "__main__":
+    solve()`,
+    cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int r, c;
+    if (!(cin >> r >> c)) return 0;
+    vector<vector<int>> m(r, vector<int>(c));
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++) cin >> m[i][j];
+    int top = 0, bot = r - 1, left = 0, right = c - 1;
+    vector<int> out;
+    while (top <= bot && left <= right) {
+        for (int j = left; j <= right; j++) out.push_back(m[top][j]);
+        top++;
+        for (int i = top; i <= bot; i++) out.push_back(m[i][right]);
+        right--;
+        if (top <= bot) {
+            for (int j = right; j >= left; j--) out.push_back(m[bot][j]);
+            bot--;
+        }
+        if (left <= right) {
+            for (int i = bot; i >= top; i--) out.push_back(m[i][left]);
+            left++;
+        }
+    }
+    for (size_t i = 0; i < out.size(); i++)
+        cout << out[i] << (i + 1 == out.size() ? "\\n" : " ");
+    return 0;
+}`,
+  },
+  {
+    id: 'tag-kadane-max-subarray',
+    category: 'tag',
+    title: "Maximum Subarray Sum (Kadane's)",
+    subtitle: 'Largest sum of any contiguous non-empty subarray',
+    season: 'TCS TAG / Digital',
+    year: '2024–2026',
+    round: 'TCS iON Proctored',
+    zone: 'Ninja / Digital',
+    whereBadge: 'TCS NQT Sheet • GeeksforGeeks • Ninja / Digital',
+    verificationNote: 'Core TCS NQT array DP problem (matches DSA Sheet #76).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-nqt-preparation-guide/',
+    difficulty: 'Medium',
+    topic: ['Arrays', 'DP'],
+    roleOrTrack: 'Digital / Ninja',
+    description:
+      'Given an array of N integers (may include negative numbers), find the maximum possible sum of any non-empty contiguous subarray.',
+    inputFormat: 'Line 1: Integer N\nLine 2: N space-separated integers',
+    outputFormat: 'Single integer: maximum contiguous subarray sum.',
+    constraints: '1 <= N <= 10^5, -10^9 <= arr[i] <= 10^9',
+    samples: [
+      {
+        input: '9\n-2 1 -3 4 -1 2 1 -5 4',
+        output: '6',
+        explanation: 'Optimal contiguous subarray is [4, -1, 2, 1] with sum 6.',
+      },
+      {
+        input: '3\n-5 -2 -8',
+        output: '-2',
+        explanation: 'All negative — pick the largest single element -2.',
+      },
+    ],
+    approach: [
+      'Initialize cur = arr[0] and best = arr[0] (never 0!).',
+      'For each subsequent x, update cur = max(x, cur + x) and best = max(best, cur).',
+    ],
+    edgeCases: [
+      'All-negative arrays fail if `best` starts at 0.',
+      'Use 64-bit integer (`long long`) in C++.',
+    ],
+    timeComplexity: 'O(N)',
+    spaceComplexity: 'O(1)',
+    pythonCode: `import sys
+
+def solve():
+    data = list(map(int, sys.stdin.read().split()))
+    if not data:
+        return
+    n = data[0]
+    a = data[1:1+n]
+    cur = best = a[0]
+    for x in a[1:]:
+        cur = x if x > cur + x else cur + x
+        if cur > best:
+            best = cur
+    print(best)
+
+if __name__ == "__main__":
+    solve()`,
+    cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    if (!(cin >> n)) return 0;
+    long long x; cin >> x;
+    long long cur = x, best = x;
+    for (int i = 1; i < n; i++) {
+        cin >> x;
+        cur = max(x, cur + x);
+        best = max(best, cur);
+    }
+    cout << best << "\\n";
+    return 0;
+}`,
+  },
+  {
+    id: 'tag-product-except-self',
+    category: 'tag',
+    title: 'Product of Array Except Self',
+    subtitle: 'Compute excluded products in O(N) without division',
+    season: 'TCS TAG / Prime',
+    year: '2024–2026',
+    round: 'TCS iON Proctored',
+    zone: 'Digital / Prime',
+    whereBadge: 'TCS Digital / Prime • GeeksforGeeks • Digital / Prime',
+    verificationNote: 'Frequently listed in TCS Digital/Prime prep sets (matches DSA Sheet #91).',
+    sourceName: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/tcs-coding-interview-questions/',
+    difficulty: 'Medium',
+    topic: ['Arrays', 'Prefix Sum'],
+    roleOrTrack: 'Digital / Prime',
+    description:
+      'Given an integer array of length N, return an array where output[i] equals the product of every element in the array except arr[i], without using the division operator.',
+    inputFormat: 'Line 1: Integer N\nLine 2: N space-separated integers',
+    outputFormat: 'N space-separated integers (no trailing space).',
+    constraints: '2 <= N <= 10^5, -30 <= arr[i] <= 30 (fits in 64-bit)',
+    samples: [
+      {
+        input: '4\n1 2 3 4',
+        output: '24 12 8 6',
+        explanation: 'Excluding each element: 2×3×4=24, 1×3×4=12, 1×2×4=8, 1×2×3=6.',
+      },
+      {
+        input: '5\n-1 1 0 -3 3',
+        output: '0 0 9 0 0',
+        explanation: 'Only index 2 (the zero itself) excludes the zero, giving (-1)×1×(-3)×3 = 9.',
+      },
+    ],
+    approach: [
+      'Pass 1 (left to right): store running prefix product before index i into out[i].',
+      'Pass 2 (right to left): multiply out[i] by running suffix product after index i.',
+    ],
+    edgeCases: [
+      'Works effortlessly with 0, multiple 0s, and negative numbers — no divide-by-zero risk!',
+    ],
+    timeComplexity: 'O(N)',
+    spaceComplexity: 'O(1) aux',
+    pythonCode: `import sys
+
+def solve():
+    data = list(map(int, sys.stdin.read().split()))
+    if not data:
+        return
+    n = data[0]
+    a = data[1:1+n]
+    out = [1] * n
+    pref = 1
+    for i in range(n):
+        out[i] = pref
+        pref *= a[i]
+    suf = 1
+    for i in range(n - 1, -1, -1):
+        out[i] *= suf
+        suf *= a[i]
+    print(" ".join(map(str, out)))
+
+if __name__ == "__main__":
+    solve()`,
+    cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    if (!(cin >> n)) return 0;
+    vector<long long> a(n), out(n, 1);
+    for (int i = 0; i < n; i++) cin >> a[i];
+    long long pref = 1;
+    for (int i = 0; i < n; i++) { out[i] = pref; pref *= a[i]; }
+    long long suf = 1;
+    for (int i = n - 1; i >= 0; i--) { out[i] *= suf; suf *= a[i]; }
+    for (int i = 0; i < n; i++)
+        cout << out[i] << (i + 1 == n ? "\\n" : " ");
+    return 0;
+}`,
+  },
+  {
+    id: 'tag-longest-unique-substring',
+    category: 'tag',
+    title: 'Longest Substring Without Repeating Chars',
+    subtitle: 'Sliding window length of longest all-unique substring',
+    season: 'TCS TAG / Digital',
+    year: '2024–2026',
+    round: 'TCS iON Proctored',
+    zone: 'Digital / Prime',
+    whereBadge: 'TCS Digital / Prime • LeetCode & GfG • Digital / Prime',
+    verificationNote: 'Reported across TCS Digital/Prime sliding-window guides (matches DSA Sheet #42).',
+    sourceName: 'LeetCode',
+    sourceUrl: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/',
+    difficulty: 'Medium',
+    topic: ['Strings', 'Sliding Window'],
+    roleOrTrack: 'Digital / Prime',
+    description:
+      'Given a string S, find the length of the longest contiguous substring that contains no repeating characters.',
+    inputFormat: 'Single string S.',
+    outputFormat: 'Single integer: maximum unique substring length.',
+    constraints: '0 <= |S| <= 10^5',
+    samples: [
+      {
+        input: 'abcabcbb',
+        output: '3',
+        explanation: 'Longest unique substrings are "abc", "bca", "cab" — length 3.',
+      },
+      {
+        input: 'bbbbb',
+        output: '1',
+        explanation: 'Only a single "b" has all unique characters.',
+      },
+    ],
+    approach: [
+      'Maintain a map `last` storing the most recent index of each character.',
+      'Expand right pointer r; if S[r] appeared inside current window (>= left), jump left = last[S[r]] + 1.',
+      'Track max(best, r - left + 1).',
+    ],
+    edgeCases: [
+      'Remember to check `last[ch] >= left` so old characters before `left` never move `left` backward!',
+    ],
+    timeComplexity: 'O(N)',
+    spaceComplexity: 'O(min(N, alphabet))',
+    pythonCode: `import sys
+
+def solve():
+    s = sys.stdin.read().strip()
+    last = {}
+    left = best = 0
+    for r, ch in enumerate(s):
+        if ch in last and last[ch] >= left:
+            left = last[ch] + 1
+        last[ch] = r
+        best = max(best, r - left + 1)
+    print(best)
+
+if __name__ == "__main__":
+    solve()`,
+    cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    if (!(cin >> s)) { cout << 0 << "\\n"; return 0; }
+    vector<int> last(256, -1);
+    int left = 0, best = 0;
+    for (int r = 0; r < (int)s.size(); r++) {
+        unsigned char c = s[r];
+        if (last[c] >= left) left = last[c] + 1;
+        last[c] = r;
+        best = max(best, r - left + 1);
+    }
+    cout << best << "\\n";
+    return 0;
+}`,
+  },
+  {
+    id: 'tag-coin-change-min',
+    category: 'tag',
+    title: 'Minimum Coins to Make Amount',
+    subtitle: 'Classic unbounded knapsack DP (return -1 if impossible)',
+    season: 'TCS TAG / Prime',
+    year: '2024–2026',
+    round: 'TCS iON Proctored',
+    zone: 'Prime',
+    whereBadge: 'TCS Digital / Prime • GeeksforGeeks • Prime',
+    verificationNote: 'Common DP pattern in TCS Digital/Prime coding guides.',
+    sourceName: 'LeetCode',
+    sourceUrl: 'https://leetcode.com/problems/coin-change/',
+    difficulty: 'Hard',
+    topic: ['DP'],
+    roleOrTrack: 'Prime',
+    description:
+      'Given N coin denominations (infinite supply of each) and a target amount A, compute the minimum number of coins required to make exactly A. If it is impossible, output -1.',
+    inputFormat: 'Line 1: N and target amount A\nLine 2: N space-separated coin values',
+    outputFormat: 'Single integer: minimum coins required, or -1.',
+    constraints: '1 <= N <= 50, 0 <= A <= 10^4, 1 <= coin <= 10^5',
+    samples: [
+      {
+        input: '3 11\n1 2 5',
+        output: '3',
+        explanation: '11 = 5 + 5 + 1 uses 3 coins (minimum possible).',
+      },
+      {
+        input: '1 3\n2',
+        output: '-1',
+        explanation: 'Amount 3 cannot be formed using only coin 2.',
+      },
+    ],
+    approach: [
+      'Greedy fails on general denominations (e.g., coins [1, 3, 4], target 6 → greedy picks 4+1+1=3 instead of 3+3=2).',
+      'Use 1D bottom-up DP: dp[0] = 0, dp[x] = min(dp[x], 1 + dp[x - c]) for each coin c <= x.',
+    ],
+    edgeCases: [
+      'Amount A = 0 requires 0 coins.',
+      'Return -1 if dp[A] remains INF.',
+    ],
+    timeComplexity: 'O(N · A)',
+    spaceComplexity: 'O(A)',
+    pythonCode: `import sys
+
+def solve():
+    data = list(map(int, sys.stdin.read().split()))
+    if not data:
+        return
+    n, amount = data[0], data[1]
+    coins = data[2:2+n]
+    INF = amount + 1
+    dp = [INF] * (amount + 1)
+    dp[0] = 0
+    for c in coins:
+        for x in range(c, amount + 1):
+            if dp[x - c] + 1 < dp[x]:
+                dp[x] = dp[x - c] + 1
+    print(-1 if dp[amount] == INF else dp[amount])
+
+if __name__ == "__main__":
+    solve()`,
+    cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, amount;
+    if (!(cin >> n >> amount)) return 0;
+    vector<int> coins(n);
+    for (int i = 0; i < n; i++) cin >> coins[i];
+    int INF = amount + 1;
+    vector<int> dp(amount + 1, INF);
+    dp[0] = 0;
+    for (int c : coins)
+        for (int x = c; x <= amount; x++)
+            dp[x] = min(dp[x], dp[x - c] + 1);
+    cout << (dp[amount] == INF ? -1 : dp[amount]) << "\\n";
+    return 0;
+}`,
+  },
+  {
+    id: 'tag-unique-paths-grid',
+    category: 'tag',
+    title: 'Unique Paths in a Grid',
+    subtitle: 'Count paths from top-left to bottom-right moving right or down',
+    season: 'TCS TAG / Prime',
+    year: '2024–2026',
+    round: 'TCS iON Proctored',
+    zone: 'Digital / Prime',
+    whereBadge: 'TCS Digital / Prime • LeetCode & GfG • Digital / Prime',
+    verificationNote: 'Common 2D DP grid path problem in TCS Digital/Prime prep.',
+    sourceName: 'LeetCode',
+    sourceUrl: 'https://leetcode.com/problems/unique-paths/',
+    difficulty: 'Medium',
+    topic: ['DP', 'Matrix'],
+    roleOrTrack: 'Digital / Prime',
+    description:
+      'A robot starts at cell (0, 0) of an R × C grid and can only move Right or Down. Compute the total number of distinct paths to reach the bottom-right corner (R - 1, C - 1).',
+    inputFormat: 'Single line with two space-separated integers R and C.',
+    outputFormat: 'Single integer: total number of unique paths.',
+    constraints: '1 <= R, C <= 30 (fits in 64-bit)',
+    samples: [
+      {
+        input: '3 7',
+        output: '28',
+        explanation: 'Total moves = (3-1)+(7-1) = 8, choose 2 downs: C(8, 2) = 28.',
+      },
+      {
+        input: '3 3',
+        output: '6',
+        explanation: 'C(4, 2) = 6 distinct paths.',
+      },
+    ],
+    approach: [
+      '1D DP: initialize dp = [1] * C; for each row i = 1..R-1, update dp[j] += dp[j - 1] for j = 1..C-1.',
+      'Or compute combinatorics C(R + C - 2, min(R - 1, C - 1)) in O(min(R, C)).',
+    ],
+    edgeCases: [
+      'When R=1 or C=1, there is exactly 1 valid path.',
+      'Use 64-bit integer in C++ for larger grids.',
+    ],
+    timeComplexity: 'O(R·C)',
+    spaceComplexity: 'O(C)',
+    pythonCode: `import sys
+
+def solve():
+    parts = sys.stdin.read().split()
+    if len(parts) < 2:
+        return
+    r, c = int(parts[0]), int(parts[1])
+    dp = [1] * c
+    for _ in range(1, r):
+        for j in range(1, c):
+            dp[j] += dp[j - 1]
+    print(dp[-1])
+
+if __name__ == "__main__":
+    solve()`,
+    cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int r, c;
+    if (!(cin >> r >> c)) return 0;
+    vector<long long> dp(c, 1);
+    for (int i = 1; i < r; i++)
+        for (int j = 1; j < c; j++)
+            dp[j] += dp[j - 1];
+    cout << dp[c - 1] << "\\n";
     return 0;
 }`,
   },

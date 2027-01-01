@@ -6,17 +6,20 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        obsidian: {
-          950: '#070B14',
-          900: '#0B1120',
-          850: '#101828',
-          800: '#152033',
-          700: '#1E2C45',
-          600: '#2A3B58',
+        accent: {
+          DEFAULT: '#FF5A1F',
+          hover: '#FF6E3A',
+          dim: '#E04810',
+        },
+        void: {
+          0: '#000000',
+          1: '#0A0A0A',
+          2: '#111111',
+          3: '#171717',
+          4: '#1F1F1F',
         },
       },
     },
